@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SiHUB NEO for Forma</title>
+  <!-- Office.js must load from Microsoft's CDN. Outside Outlook the pane runs in preview mode. -->
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="taskpane.css" />
+</head>
+<body>
+  <header class="brand">
+    <img src="assets/icon-32.png" alt="" width="24" height="24" />
+    <div>
+      <div class="brand-name">SiHUB NEO</div>
+      <div class="brand-sub">File email to Forma Correspondence</div>
+    </div>
+    <button id="settingsBtn" class="icon-btn" title="Manage projects" aria-label="Manage projects">&#9881;</button>
+  </header>
+
+  <div id="previewBanner" class="banner hidden">
+    Preview mode: opened outside Outlook, so nothing is sent. Switch view:
+    <a href="?mode=compose">New email</a> · <a href="?mode=read">Received email</a>
+  </div>
+
+  <main>
+    <!-- Compose: CC a project on the email being written -->
+    <section id="composeView" class="view hidden">
+      <h2>Copy this email to a project</h2>
+      <p class="hint">Pick a project. Its Correspondence address goes in CC, so the email is logged in Forma when you send it.</p>
+      <div id="filedList" class="filed hidden">
+        <div class="filed-title">Will be logged in</div>
+        <ul id="filedItems"></ul>
+      </div>
+    </section>
+
+    <!-- Read: file a received email -->
+    <section id="readView" class="view hidden">
+      <h2>File this email to a project</h2>
+      <div id="emailSummary" class="summary"></div>
+    </section>
+
+    <!-- Shared project picker -->
+    <section id="pickerView" class="hidden">
+      <input id="search" type="search" placeholder="Search projects by name or number" autocomplete="off" />
+      <div id="recentWrap" class="hidden">
+        <div class="list-label">Recent</div>
+        <ul id="recentList" class="projects"></ul>
+      </div>
+      <div class="list-label">All projects</div>
+      <ul id="projectList" class="projects"></ul>
+      <p id="emptyList" class="hint hidden">No projects match. Add one under Manage projects.</p>
+
+      <div class="actions">
+        <button id="primaryBtn" class="primary" disabled>Select a project</button>
+        <label id="attachOpt" class="check hidden">
+          <input type="checkbox" id="attachOriginal" checked />
+          Attach the original email (keeps its files and headers)
+        </label>
+      </div>
+    </section>
+
+    <!-- Settings: manage the project list -->
+    <section id="settingsView" class="view hidden">
+      <h2>Manage projects</h2>
+      <p class="hint">Saved to your mailbox settings, so the list follows you to other devices. In the product this list comes from SiHUB NEO.</p>
+      <ul id="settingsList" class="settings-list"></ul>
+      <form id="addForm" class="add-form">
+        <input id="fName" placeholder="Project name" required />
+        <input id="fNumber" placeholder="Project number (optional)" />
+        <input id="fEmail" type="email" placeholder="Correspondence email address" required />
+        <button type="submit" class="secondary">Add project</button>
+      </form>
+      <div class="row">
+        <button id="resetBtn" class="link">Restore the default list</button>
+        <button id="doneBtn" class="primary small">Done</button>
+      </div>
+    </section>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+  </main>
+
+  <footer>Ofcdesk · SiHUB NEO prototype</footer>
+  <script src="taskpane.js"></script>
+</body>
+</html>

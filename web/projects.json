@@ -1,0 +1,33 @@
+{
+  "_note": "Default project list shipped with the add-in. Replace the placeholder addresses with each Forma project's Correspondence email address, or add projects from the add-in's Settings view (saved per mailbox, not on the web server).",
+  "projects": [
+    {
+      "id": "p1",
+      "name": "Riverside Medical Office Building",
+      "number": "24-1031",
+      "hub": "Demo Hub",
+      "email": "riverside-mob@example.com"
+    },
+    {
+      "id": "p2",
+      "name": "Lakeview Elementary Renovation",
+      "number": "25-0412",
+      "hub": "Demo Hub",
+      "email": "lakeview-elementary@example.com"
+    },
+    {
+      "id": "p3",
+      "name": "Route 59 Interchange Improvements",
+      "number": "25-0877",
+      "hub": "Demo Hub",
+      "email": "route59-interchange@example.com"
+    },
+    {
+      "id": "p4",
+      "name": "Harbor Point Mixed-Use Tower",
+      "number": "26-0105",
+      "hub": "Demo Hub",
+      "email": "harbor-point@example.com"
+    }
+  ]
+}
