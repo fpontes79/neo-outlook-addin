@@ -124,10 +124,12 @@
     if (state.mode === "compose") {
       $("composeView").classList.remove("hidden");
       $("attachOpt").classList.add("hidden");
+      $("forwardTip").classList.add("hidden");
       refreshFiled();
     } else {
       $("readView").classList.remove("hidden");
       $("attachOpt").classList.remove("hidden");
+      $("forwardTip").classList.toggle("hidden", fileAttachments(item).length === 0);
       renderSummary(item);
     }
     $("pickerView").classList.remove("hidden");
@@ -307,7 +309,10 @@
     }).then(function (htmlBody) {
       var form = { toRecipients: [p.email], subject: subject, htmlBody: htmlBody };
       if (attachOriginal && item.itemId) {
-        form.attachments = [{ type: "item", itemId: item.itemId, name: (item.subject || "Original email").slice(0, 250) }];
+        // Give the attached email a file name ending in .eml. Without an extension,
+        // Forma showed the attachment as "unknown".
+        var base = (item.subject || "Original email").replace(/[\\/:*?"<>|\r\n\t]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 200) || "Original email";
+        form.attachments = [{ type: "item", itemId: item.itemId, name: base + ".eml" }];
       }
       var mb = state.preview ? state.mailbox : Office.context.mailbox;
       mb.displayNewMessageForm(form);

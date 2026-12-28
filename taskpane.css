@@ -80,3 +80,5 @@ button.link { background: none; border: 0; color: var(--accent-dark); cursor: po
 .toast.error { background: #fff1f0; border-color: #f5c2c0; color: #8a1c1c; }
 
 footer { font-size: 11px; color: var(--muted); text-align: center; padding: 8px; border-top: 1px solid var(--line); }
+
+.tip { margin: 8px 0 0; }
