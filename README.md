@@ -26,17 +26,31 @@ web/                    the files to host over HTTPS
 
 Opening `web/taskpane.html?mode=compose` or `?mode=read` in a normal browser shows a preview with a fake email, so you can see the panel without Outlook.
 
-## 1. Host the web folder
+## 1. Hosting (GitHub Pages)
 
-Outlook only loads add-ins over HTTPS with a valid certificate. Any static web host works. Upload the contents of `web/` and note the address, for example `https://example.com/neo-outlook`.
+The site is the `gh-pages` branch of this repo (the contents of `web/`), served at:
+
+https://fpontes79.github.io/neo-outlook-addin/
+
+To turn it on once: in the repo on GitHub, open **Settings** > **Pages**, set **Source** to **Deploy from a branch**, pick **gh-pages** and **/ (root)**, and save. On a free GitHub plan, Pages only works for a public repo, so first set the repo to public under **Settings** > **General** > **Danger Zone** > **Change visibility**.
+
+After a change in `web/`, update the site with:
+
+```
+git subtree split --prefix web -b gh-pages && git push origin gh-pages
+```
+
+Outlook only loads add-ins over HTTPS with a valid certificate, so any other static host works too.
 
 ## 2. Build the manifest
+
+`manifest.xml` in this repo is already built for the address above. For another host:
 
 ```
 node build-manifest.js https://example.com/neo-outlook
 ```
 
-This writes `manifest.xml`. Install that file, not the template.
+Install `manifest.xml`, not the template.
 
 ## 3. Install it in Outlook (sideload)
 
